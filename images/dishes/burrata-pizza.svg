@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#e65100" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1d120c"/>
+      <stop offset="100%" stop-color="#0a0705"/>
+    </radialGradient>
+    <linearGradient id="dishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgGlow)"/>
+  <circle cx="300" cy="175" r="140" fill="none" stroke="#ffd54f" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="8 8"/>
+  
+        <circle cx="300" cy="175" r="108" fill="#c97a34" stroke="#ffd54f" stroke-width="5"/>
+        <circle cx="300" cy="175" r="92" fill="#b33916"/>
+        <circle cx="268" cy="145" r="20" fill="#fff3d6"/>
+        <circle cx="332" cy="155" r="22" fill="#fff3d6"/>
+        <circle cx="295" cy="208" r="19" fill="#fff3d6"/>
+        <circle cx="252" cy="195" r="9" fill="#2ecc71"/>
+        <circle cx="345" cy="198" r="9" fill="#2ecc71"/>
+        <circle cx="302" cy="135" r="8" fill="#2ecc71"/>
+      
+  <text x="300" y="324" text-anchor="middle" fill="#fdf6ea" font-family="Georgia, serif" font-size="22" font-weight="bold" opacity="0.92">Burrata Fire Pizza</text>
+</svg>

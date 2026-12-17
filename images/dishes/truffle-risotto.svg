@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#d4a373" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1d120c"/>
+      <stop offset="100%" stop-color="#0a0705"/>
+    </radialGradient>
+    <linearGradient id="dishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#d4a373"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgGlow)"/>
+  <circle cx="300" cy="175" r="140" fill="none" stroke="#ffd166" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="8 8"/>
+  
+        <ellipse cx="300" cy="185" rx="116" ry="78" fill="#24150d" stroke="#ffd166" stroke-width="4"/>
+        <ellipse cx="300" cy="182" rx="92" ry="58" fill="url(#dishGrad)"/>
+        <path d="M250 178 Q300 148 350 182" stroke="#fff3d6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="300" cy="164" r="11" fill="#2ecc71"/>
+        <circle cx="282" cy="195" r="7" fill="#ffd166"/>
+      
+  <text x="300" y="324" text-anchor="middle" fill="#fdf6ea" font-family="Georgia, serif" font-size="22" font-weight="bold" opacity="0.92">Wild Mushroom Risotto</text>
+</svg>

@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Smart QR Restaurant Ordering System API",
+    "_postman_id": "9f48e221-8b3d-4c8d-9f44-112233445566",
+    "description": "Complete REST API collection for Ember & Gold Smart QR Restaurant Ordering & Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "adminToken", "value": "" },
+    { "key": "kitchenToken", "value": "" },
+    { "key": "waiterToken", "value": "" },
+    { "key": "lastOrderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Auth - Login Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('adminToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@embergold.com\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "3. Auth - Login Kitchen",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('kitchenToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"kitchen@embergold.com\",\n  \"password\": \"Kitchen@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "4. Auth - Login Waiter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('waiterToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"waiter@embergold.com\",\n  \"password\": \"Waiter@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "5. Menu - Get Full Menu",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/menu?search=&veg=false"
+      }
+    },
+    {
+      "name": "6. Tables - Identify Table via QR Token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tables/qr/QR-T01-EMBER"
+      }
+    },
+    {
+      "name": "7. Orders - Place Customer Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.order && json.order.id) pm.collectionVariables.set('lastOrderId', json.order.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"table_id\": 1,\n  \"customer_name\": \"Postman Diner\",\n  \"special_notes\": \"Serve extra crispy\",\n  \"payment_method\": \"upi\",\n  \"pay_now\": true,\n  \"items\": [\n    { \"food_item_id\": 1, \"quantity\": 2 },\n    { \"food_item_id\": 15, \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "8. Kitchen - Update Order Status (Preparing)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{kitchenToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"preparing\"\n}"
+        },
+        "url": "{{baseUrl}}/orders/{{lastOrderId}}/status"
+      }
+    },
+    {
+      "name": "9. Payments - Test Mode Checkout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": {{lastOrderId}},\n  \"payment_method\": \"upi\"\n}"
+        },
+        "url": "{{baseUrl}}/payments/checkout"
+      }
+    },
+    {
+      "name": "10. Payments - Get Digital Receipt",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payments/receipt/{{lastOrderId}}"
+      }
+    },
+    {
+      "name": "11. Reviews - Submit Customer Review",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Postman Reviewer\",\n  \"rating\": 5,\n  \"food_rating\": 5,\n  \"service_rating\": 5,\n  \"comment\": \"Fast QR ordering and delicious food!\"\n}"
+        },
+        "url": "{{baseUrl}}/reviews"
+      }
+    },
+    {
+      "name": "12. Admin - Analytics & Daily Reports",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/analytics"
+      }
+    }
+  ]
+}

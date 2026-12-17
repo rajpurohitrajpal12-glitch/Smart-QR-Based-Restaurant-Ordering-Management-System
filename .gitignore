@@ -1,0 +1,23 @@
+# Environment & Build
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+
+# Local dev SQLite fallback files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
